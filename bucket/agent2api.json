@@ -1,0 +1,38 @@
+{
+    "version": "3.6.9",
+    "description": "Agent2API 桌面端 —— 本地 AI 路由网关 + Agent 客户端接管，复用各家客户端登录态，统一 OpenAI / Anthropic 接口，多账号选路、签到与报表管理",
+    "homepage": "https://github.com/aimod-cc/Agent2API",
+    "license": "AGPL-3.0-only",
+    "url": "https://github.com/Agent2Builder/agent2api-releases/releases/download/v3.6.9/Agent2API_3.6.9_x64-setup.exe",
+    "pre_install": [
+        "7z x -y \"-o$dir\\_x\" (Get-ChildItem \"$dir\" -Filter '*setup.exe' | Select-Object -First 1).FullName | Out-Null",
+        "Move-Item \"$dir\\_x\\agent2api.exe\" \"$dir\\agent2api.exe\" -Force",
+        "if (Test-Path \"$dir\\_x\\_up_\\ui\") { Move-Item \"$dir\\_x\\_up_\\ui\" \"$dir\\ui\" -Force }",
+        "if (Test-Path \"$dir\\_x\\_up_\\_up_\\licenses\") { Move-Item \"$dir\\_x\\_up_\\_up_\\licenses\" \"$dir\\licenses\" -Force }",
+        "if (Test-Path \"$dir\\_x\\_up_\\_up_\\LICENSE\") { Move-Item \"$dir\\_x\\_up_\\_up_\\LICENSE\" \"$dir\\LICENSE\" -Force }",
+        "Remove-Item \"$dir\\_x\" -Recurse -Force -ErrorAction SilentlyContinue",
+        "Remove-Item \"$dir\\*-setup.exe\" -Force -ErrorAction SilentlyContinue",
+        "if (!(Test-Path \"$dir\\agent2api.exe\")) { throw 'setup.exe 解包失败：未找到 agent2api.exe' }",
+        "$link = (Get-Item -LiteralPath '~').FullName + '\\.agent2api'; $target = Join-Path $persist_dir 'data'; if (!(Test-Path -LiteralPath $target)) { New-Item -ItemType Directory -Path $target -Force | Out-Null }; $cur = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue; if ($cur) { if ($cur.Attributes -band [IO.FileAttributes]::ReparsePoint) { if ((@($cur.Target) -join '') -ne $target) { $cur.Delete() } } else { Copy-Item -Path ($link + '\\*') -Destination $target -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item -LiteralPath $link -Recurse -Force } }; if (!(Test-Path -LiteralPath $link)) { New-Item -ItemType Junction -Path $link -Target $target | Out-Null }"
+    ],
+    "bin": [
+        ["agent2api.exe", "agent2api"]
+    ],
+    "shortcuts": [
+        ["agent2api.exe", "Agent2API"]
+    ],
+    "uninstaller": {
+        "script": "$link = (Get-Item -LiteralPath '~').FullName + '\\.agent2api'; $cur = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue; if ($cur -and ($cur.Attributes -band [IO.FileAttributes]::ReparsePoint) -and ((@($cur.Target) -join '') -eq (Join-Path $persist_dir 'data'))) { $cur.Delete() }"
+    },
+    "notes": [
+        "配置目录 %USERPROFILE%\\.agent2api 已建立目录链接，指向 $persist_dir\\data：直接双击 exe、开机自启或任意方式启动都读写同一份数据，升级、重装不丢失。",
+        "卸载时自动移除该链接（数据保留在 persist 目录），重装会重新接上。",
+        "请勿使用应用内「检查更新 / 一键更新」：它会下载安装包提权重装到 C:\\Program Files，与 Scoop 管理的副本脱钩。升级请执行 scoop update agent2api。",
+        "本清单跟随 GitHub 最新 Release，正式版与 beta 版都会自动跟进。",
+        "网关默认监听 http://127.0.0.1:3065，首次进入会引导注册管理员账号。"
+    ],
+    "checkver": {
+        "url": "https://github.com/Agent2Builder/agent2api-releases/releases.atom",
+        "regex": "<title>v?(?<version>\\d[\\w.\\-]*)</title>"
+    }
+}

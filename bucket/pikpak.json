@@ -1,0 +1,51 @@
+{
+  "version": "2.16.1.5956",
+  "description": "PikPak 网盘 Windows 客户端（官方 nightly 免安装版，数据目录持久化）",
+  "homepage": "https://mypikpak.com/",
+  "license": "Proprietary",
+  "url": "https://static.mypikpak.com/desktop/official_PikPak.exe#/dl.7z",
+  "pre_install": [
+    "$pluginDir = Join-Path $dir '$PLUGINSDIR'",
+    "$appArchive = Join-Path $pluginDir 'app-64.7z'",
+    "if (!(Test-Path -LiteralPath $appArchive)) { $appArchive = Join-Path $pluginDir 'app-32.7z' }",
+    "if (!(Test-Path -LiteralPath $appArchive)) { throw \"离线包布局已变：$pluginDir 下既没有 app-64.7z 也没有 app-32.7z\" }",
+    "Expand-7zipArchive -Path $appArchive -DestinationPath $dir",
+    "Remove-Item -LiteralPath $pluginDir -Recurse -Force -ErrorAction SilentlyContinue",
+    "if (!(Test-Path -LiteralPath (Join-Path $dir 'PikPak.exe'))) { throw '解包后未找到 PikPak.exe' }"
+  ],
+  "installer": {
+    "script": [
+      "$live = Join-Path $env:APPDATA 'PikPak'",
+      "$store = $persist_dir",
+      "$item = Get-Item -LiteralPath $live -Force -ErrorAction SilentlyContinue",
+      "if ($item -and $item.LinkType) { [System.IO.Directory]::Delete($live); $item = $null }",
+      "if ($item) { New-Item -ItemType Directory -Path $store -Force | Out-Null; Get-ChildItem -LiteralPath $live -Force | Move-Item -Destination $store -Force; Remove-Item -LiteralPath $live -Recurse -Force }",
+      "if (!(Test-Path -LiteralPath $store)) { New-Item -ItemType Directory -Path $store -Force | Out-Null }",
+      "if (!(Test-Path -LiteralPath $live)) { New-Item -ItemType Junction -Path $live -Target $store | Out-Null }"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$live = Join-Path $env:APPDATA 'PikPak'",
+      "$item = Get-Item -LiteralPath $live -Force -ErrorAction SilentlyContinue",
+      "if ($item -and $item.LinkType -and ((@($item.Target) -join '') -eq $persist_dir)) { [System.IO.Directory]::Delete($live) }"
+    ]
+  },
+  "bin": [
+    ["PikPak.exe", "pikpak"]
+  ],
+  "shortcuts": [
+    ["PikPak.exe", "PikPak"]
+  ],
+  "checkver": {
+    "url": "https://config.mypikpak.com/config/v1/client_version",
+    "method": "POST",
+    "body": "{\"data\":{\"language\":\"en-US\",\"language_system\":\"en-US\",\"channel\":\"default\",\"versionName\":\"0.0.0.0\",\"country\":\"CN\"},\"client\":\"WINDOWS\"}",
+    "regex": "\"newVersionName\":\"(?<version>[\\d.]+)\""
+  },
+  "notes": [
+    "spc 桶的同名清单写死了解包 app-32.7z，但官方 nightly 安装包现在只有 app-64.7z，导致 pre_install 报「系统找不到指定的文件」。本清单优先解包 app-64.7z，找不到再回退 app-32.7z。",
+    "版本从官方 config 接口 client_version 取（POST，versionName=0.0.0.0），下载地址始终是固定直链 official_PikPak.exe；update.ps1 检测到接口版本变化只改 version、url 不动，Scoop 据此触发重装。接口版本号与实际 exe 版本资源可能不同步（接口报 2.16.1.5956，exe 实际 2.17.1.5985），仅作为更新触发信号。",
+    "数据目录 %APPDATA%\\PikPak 已 junction 到 $persist_dir（persist\\pikpak 根目录），升级/重装不丢；卸载只移除 junction，不删数据，只有 scoop uninstall -p 才清空。"
+  ]
+}

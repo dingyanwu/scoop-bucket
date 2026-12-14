@@ -1,0 +1,33 @@
+{
+    "version": "0.51.0-sakura-15.1",
+    "description": "Customized frpc client for SakuraFrp NAT tunnel service.",
+    "homepage": "https://www.natfrp.com/tunnel/download",
+    "license": "Freeware",
+    "architecture": {
+        "64bit": {
+            "url": "https://nya.globalslb.net/natfrp/client/frpc/0.51.0-sakura-15.1/frpc_windows_amd64.exe#/frpc.exe",
+            "hash": "64234a5178af28df1a91d416d5cd26012447eb74d0856d06febfb1c8606b0b5f"
+        }
+    },
+    "bin": [
+        [
+            "frpc.exe",
+            "sakura-frpc"
+        ]
+    ],
+    "notes": [
+        "Customized build of frp. Use `-f <access-key>:<tunnel-id>` or `-c <config-file>`, which differs from the upstream frp package.",
+        "The command is named `sakura-frpc` to avoid a shim conflict with the `frp` package in main."
+    ],
+    "checkver": {
+        "url": "https://nya.globalslb.net/natfrp/client/frpc/",
+        "regex": "href=\"(?<version>\\d[\\w.\\-]*)/\""
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://nya.globalslb.net/natfrp/client/frpc/$version/frpc_windows_amd64.exe#/frpc.exe"
+            }
+        }
+    }
+}

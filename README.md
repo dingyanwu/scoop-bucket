@@ -1,0 +1,52 @@
+# scoop-bucket
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Update manifests](https://github.com/dingyanwu/scoop-bucket/actions/workflows/update.yml/badge.svg)](https://github.com/dingyanwu/scoop-bucket/actions/workflows/update.yml)
+
+个人维护的 Windows 软件 [Scoop](https://scoop.sh) bucket，收录国内网盘、下载工具、远程连接与 AI 客户端清单。
+
+多数针对可移植性做了处理，包括数据目录持久化、免安装 / 免管理员运行与自定义下载源，升级或卸载不会丢失配置与任务数据。
+
+## 安装
+
+添加本 bucket：
+
+```powershell
+scoop bucket add dyw-bucket https://github.com/dingyanwu/scoop-bucket
+```
+
+安装软件：
+
+```powershell
+scoop install dyw-bucket/pikpak
+```
+
+查看本 bucket 收录的清单：
+
+```powershell
+scoop search --bucket dyw-bucket
+```
+
+`dyw-bucket` 为建议的本地别名，可按需指定其他名称。
+
+## 清单
+
+| 清单 | 软件 | 说明 |
+| --- | --- | --- |
+| `agent2api` | [Agent2API](https://github.com/aimod-cc/Agent2API) | 本地 AI 路由网关与 Agent 客户端接管，复用各客户端登录态，统一 OpenAI / Anthropic 接口，支持多账号选路、签到与报表 |
+| `filecentipede` | [File Centipede](https://github.com/filecxx/FileCentipede) | 全能下载管理器，支持 HTTP、BT、流媒体、远程下载与文件服务 |
+| `iptv-api` | [IPTV-API](https://github.com/Guovin/iptv-api) | IPTV 直播源自动更新工具，完成采集、校验、测速筛选并生成 M3U / TXT / API 订阅，支持自定义频道、EPG 与定时更新 |
+| `pikpak` | [PikPak](https://mypikpak.com/) | PikPak 网盘客户端，基于官方 nightly 免安装版本，数据目录持久化 |
+| `quarkclouddrive` | [夸克网盘](https://pan.quark.cn/) | 夸克网盘客户端，支持文件备份、极速传输、在线预览与 AI 播放器 |
+| `remote-desktop-manager` | [Remote Desktop Manager](https://devolutions.net/remote-desktop-manager/) | 远程连接管理器，支持 RDP、SSH、VNC、RD Gateway、凭据管理与团队共享 |
+| `sakura-frpc` | [SakuraFrp](https://www.natfrp.com/tunnel/download) | SakuraFrp NAT 隧道服务的定制 frpc 客户端 |
+| `teleagent` | [TeleAgent](https://www.teleai.com.cn/product/super-agent) | 中电信 AI Agent 桌面客户端，本地处理 Excel、PPT、文档与信息搜集任务，支持技能扩展、长期记忆与定时任务 |
+| `xunlei17` | [迅雷](https://pc.xunlei.com/) | 迅雷 17 官方客户端，支持 BT、磁力、种子、HTTP 下载与云盘；离线包解包安装，免安装免管理员，任务库通过 junction 持久化 |
+
+## 自动更新
+
+清单由 GitHub Actions 每日自动检查上游版本并更新。
+
+## 许可
+
+本仓库的清单与脚本采用 [MIT License](LICENSE)。各软件本身的版权与许可归其各自作者所有，本仓库不重新分发任何软件。

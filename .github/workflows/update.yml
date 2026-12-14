@@ -1,0 +1,41 @@
+name: Update manifests
+
+on:
+  schedule:
+    - cron: '17 3 * * *'   # UTC 03:17 = 北京时间 11:17
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 定时与手动触发不并发；已有 run 在跑时排队等待
+concurrency:
+  group: update-manifests
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@main
+
+      - name: 更新 manifest
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: .\update.ps1
+
+      - name: 提交变更
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if (git status --porcelain) {
+            Write-Host "变更文件："
+            git status --short
+            git add -A
+            git commit -m "chore: 自动更新 manifest [skip ci]"
+            git push
+          } else {
+            Write-Host "无变更"
+          }

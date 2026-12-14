@@ -1,0 +1,42 @@
+{
+  "version": "7.6.2.836",
+  "description": "夸克网盘 Windows 客户端（文件备份、极速传输、在线预览、AI 播放器）",
+  "homepage": "https://pan.quark.cn/",
+  "license": "Proprietary",
+  "url": "https://umcdn.quark.cn/download/37211/quarkclouddrivepc/pckk@product_guanwang/QuarkCloudDrivePC_V7.6.2.836_pc_pf30001_(zh-cn)_release_(Build3333435-1000-x64).exe",
+  "innosetup": true,
+  "pre_install": [
+    "if (Get-Process -Name 'quark_cloud_drive' -ErrorAction SilentlyContinue) { throw '检测到夸克网盘正在运行，请先完全退出（含托盘图标）后重试' }",
+    "$main = Join-Path $dir '{code_GetAppExeDestName}'; $mainTo = Join-Path $dir 'quark_cloud_drive.exe'; if (Test-Path -LiteralPath $main) { Move-Item -LiteralPath $main -Destination $mainTo -Force }; if (!(Test-Path -LiteralPath $mainTo)) { throw '解包失败：未找到主程序 quark_cloud_drive.exe' }",
+    "$proxy = Join-Path $dir '{code_GetAppProxyExeDestName}'; if (Test-Path -LiteralPath $proxy) { Move-Item -LiteralPath $proxy -Destination (Join-Path $dir 'quark_cloud_drive_proxy.exe') -Force }",
+    "$widgetDir = Join-Path $dir 'components\\clouddrive_desktop_widget_independent'; $widget = Join-Path $widgetDir '{code_GetAppWidgetExeName}'; if (Test-Path -LiteralPath $widget) { Move-Item -LiteralPath $widget -Destination (Join-Path $widgetDir 'clouddrive_desktop_widget_independent.exe') -Force }",
+    "$pairs = @(@((Join-Path $env:APPDATA 'quark-cloud-drive'), (Join-Path $persist_dir 'data\\quark-cloud-drive')), @((Join-Path $env:APPDATA 'Quark'), (Join-Path $persist_dir 'data\\Quark')), @((Join-Path $env:LOCALAPPDATA 'QuarkCloudDrive'), (Join-Path $persist_dir 'data\\local-QuarkCloudDrive')), @((Join-Path $env:LOCALAPPDATA 'CloudDriveDesktopWidgetIndependent'), (Join-Path $persist_dir 'data\\CloudDriveDesktopWidgetIndependent')), @((Join-Path $env:LOCALAPPDATA 'CloudDriveDesktopWidget'), (Join-Path $persist_dir 'data\\CloudDriveDesktopWidget'))); foreach ($p in $pairs) { $link = $p[0]; $target = $p[1]; if (!(Test-Path -LiteralPath $target)) { New-Item -ItemType Directory -Path $target -Force | Out-Null }; $cur = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue; if ($cur) { if ($cur.LinkType) { if ((@($cur.Target) -join '') -ne $target) { $cur.Delete() } } else { Copy-Item -Path ($link + '\\*') -Destination $target -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item -LiteralPath $link -Recurse -Force } }; if (!(Test-Path -LiteralPath $link)) { New-Item -ItemType Junction -Path $link -Target $target | Out-Null } }"
+  ],
+  "bin": [
+    ["quark_cloud_drive.exe", "quarkclouddrive"]
+  ],
+  "shortcuts": [
+    ["quark_cloud_drive.exe", "夸克网盘"]
+  ],
+  "uninstaller": {
+    "script": [
+      "$links = @((Join-Path $env:APPDATA 'quark-cloud-drive'), (Join-Path $env:APPDATA 'Quark'), (Join-Path $env:LOCALAPPDATA 'QuarkCloudDrive'), (Join-Path $env:LOCALAPPDATA 'CloudDriveDesktopWidgetIndependent'), (Join-Path $env:LOCALAPPDATA 'CloudDriveDesktopWidget')); foreach ($link in $links) { $cur = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue; if ($cur -and $cur.LinkType -and ((@($cur.Target) -join '') -like (Join-Path $persist_dir 'data*'))) { $cur.Delete() } }"
+    ]
+  },
+  "notes": [
+    "用户数据已持久化：%APPDATA%\\quark-cloud-drive、%APPDATA%\\Quark、%LOCALAPPDATA%\\QuarkCloudDrive、%LOCALAPPDATA%\\CloudDriveDesktopWidget* 均建立 Junction，指向 $persist_dir\\data。双击 exe、开始菜单、开机自启都读写同一份数据，升级/重装不丢失。",
+    "7.5.x 新版主程序叫 quark_cloud_drive.exe（不是旧版 3.24.0 的 QuarkCloudDrive.exe）；安装包用 Inno code 常量命名，pre_install 会还原成真实文件名。",
+    "不要用应用内「检查更新 / 一键更新」：它会绕过 Scoop 直接调用自带 Inno 更新器，与版本管理脱钩。升级请执行 scoop update quarkclouddrive。",
+    "版本源是腾讯软件管家接口（只收 POST，给出完整版本号与 Build）；下载地址由 update.ps1 用 url_template 拼成夸克官方 CDN 稳定直链，不带临时 token。",
+    "官网 /api/client_version 的 information 渠道仍停在 3.24.0，顶层 winInstallerUrl 是几 MB 的 mini stub；这两条线都不作为 Scoop 包源。",
+    "spc 桶也有同名清单；安装时若提示选桶，选 dyw-bucket。本清单额外做了数据目录 Junction。"
+  ],
+  "checkver": {
+    "url": "https://luban.m.qq.com/api/public/software-manager/softwareProxy",
+    "method": "POST",
+    "body": "cmdid=3318&jprxReq%5Breq%5D%5Bsoft_id_list%5D%5B%5D=30714",
+    "regex": "\"ver_name\":\"(?<version>[\\d.]+)\"",
+    "url_regex": "\"file_name\":\"QuarkCloudDrivePC_V(?<version>[\\d.]+)_pc_pf30001_\\(zh-cn\\)_release_\\(Build(?<build>\\d+)-1000-x64\\)\\.exe\"",
+    "url_template": "https://umcdn.quark.cn/download/37211/quarkclouddrivepc/pckk@product_guanwang/QuarkCloudDrivePC_V${version}_pc_pf30001_(zh-cn)_release_(Build${build}-1000-x64).exe"
+  }
+}
