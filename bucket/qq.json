@@ -1,0 +1,39 @@
+{
+  "version": "9.9.38.55173",
+  "description": "腾讯 QQ Windows 版（QQNT 架构），即时通讯客户端",
+  "homepage": "https://im.qq.com/",
+  "license": "Proprietary",
+  "url": "https://webcdn.m.qq.com/spcmgr/download/QQ9.9.38.55173_guanjia_x64.exe",
+  "pre_install": [
+    "if (Get-Process -Name 'QQ' -ErrorAction SilentlyContinue) { throw '检测到 QQ 正在运行，请先完全退出（含托盘图标）后重试' }"
+  ],
+  "installer": {
+    "script": [
+      "Expand-7zipArchive \"$dir\\$fname\" \"$dir\" -ExtractDir 'Files' -Removal"
+    ]
+  },
+  "post_install": [
+    "$pairs = @(@((Join-Path $env:APPDATA 'Tencent\\QQ'), (Join-Path $persist_dir 'data\\appdata-Tencent-QQ')), @((Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Tencent Files'), (Join-Path $persist_dir 'data\\Tencent Files'))); foreach ($p in $pairs) { $link = $p[0]; $target = $p[1]; if (!(Test-Path -LiteralPath $target)) { New-Item -ItemType Directory -Path $target -Force | Out-Null }; $cur = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue; if ($cur) { if ($cur.LinkType) { if ((@($cur.Target) -join '') -ne $target) { $cur.Delete() } } else { Copy-Item -Path ($link + '\\*') -Destination $target -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item -LiteralPath $link -Recurse -Force } }; if (!(Test-Path -LiteralPath $link)) { New-Item -ItemType Junction -Path $link -Target $target | Out-Null } }"
+  ],
+  "shortcuts": [
+    ["QQ.exe", "腾讯QQ"]
+  ],
+  "uninstaller": {
+    "script": [
+      "$links = @((Join-Path $env:APPDATA 'Tencent\\QQ'), (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Tencent Files')); foreach ($link in $links) { $cur = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue; if ($cur -and $cur.LinkType -and ((@($cur.Target) -join '') -like (Join-Path $persist_dir 'data*'))) { $cur.Delete() } }"
+    ]
+  },
+  "notes": [
+    "安装包为腾讯软件管家分发版，7z 解包安装，免安装免管理员；%APPDATA%\\Tencent\\QQ 与 文档\\Tencent Files 均通过 Junction 指向 $persist_dir\\data，升级/重装不丢失。",
+    "版本源是腾讯软件管家接口（soft_id=35094，只收 POST）；官网 im.qq.com 的 QQNTV2 直链带签名校验，无法直链下载，故不用官网源。",
+    "不要用 QQ 内置「检查更新」：会绕过 Scoop 与版本管理脱钩。升级请执行 scoop update qq。"
+  ],
+  "checkver": {
+    "url": "https://luban.m.qq.com/api/public/software-manager/softwareProxy",
+    "method": "POST",
+    "body": "cmdid=3318&jprxReq%5Breq%5D%5Bsoft_id_list%5D%5B%5D=35094",
+    "regex": "\"ver_name\":\"(?<version>[\\d.]+)\"",
+    "url_regex": "\"file_name\":\"QQ(?<version>[\\d.]+)_guanjia_x64\\.exe\"",
+    "url_template": "https://webcdn.m.qq.com/spcmgr/download/QQ${version}_guanjia_x64.exe"
+  }
+}

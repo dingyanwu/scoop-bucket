@@ -38,6 +38,7 @@ scoop search --bucket dyw-bucket
 | `iptv-api` | [IPTV-API](https://github.com/Guovin/iptv-api) | IPTV 直播源自动更新工具，完成采集、校验、测速筛选并生成 M3U / TXT / API 订阅，支持自定义频道、EPG 与定时更新 |
 | `pikpak` | [PikPak](https://mypikpak.com/) | PikPak 网盘客户端，基于官方 nightly 免安装版本，数据目录持久化 |
 | `quarkclouddrive` | [夸克网盘](https://pan.quark.cn/) | 夸克网盘客户端，支持文件备份、极速传输、在线预览与 AI 播放器 |
+| `qq` | [腾讯QQ](https://im.qq.com/) | QQ Windows 版（QQNT 架构），软件管家包 7z 解包安装，免安装免管理员，账号数据与聊天记录通过 junction 持久化 |
 | `remote-desktop-manager` | [Remote Desktop Manager](https://devolutions.net/remote-desktop-manager/) | 远程连接管理器，支持 RDP、SSH、VNC、RD Gateway、凭据管理与团队共享 |
 | `sakura-frpc` | [SakuraFrp](https://www.natfrp.com/tunnel/download) | SakuraFrp NAT 隧道服务的定制 frpc 客户端 |
 | `teleagent` | [TeleAgent](https://www.teleai.com.cn/product/super-agent) | 中电信 AI Agent 桌面客户端，本地处理 Excel、PPT、文档与信息搜集任务，支持技能扩展、长期记忆与定时任务 |
