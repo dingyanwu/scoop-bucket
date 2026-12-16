@@ -46,6 +46,7 @@ scoop search --bucket dyw-bucket
 | `teleagent` | [TeleAgent](https://www.teleai.com.cn/product/super-agent) | 中电信 AI Agent 桌面客户端，本地处理 Excel、PPT、文档与信息搜集任务，支持技能扩展、长期记忆与定时任务 |
 | `trae` | [Trae（国际版）](https://www.trae.ai/) | 字节跳动 AI 原生 IDE 国际版（trae.ai），Inno 安装包解包安装，用户数据与扩展目录通过 junction 持久化 |
 | `trae-cn` | [Trae CN（国内版）](https://www.trae.cn/) | 字节跳动 AI 原生 IDE 国内版（trae.cn），与国际版账号、模型、数据目录独立，用户数据与扩展目录通过 junction 持久化 |
+| `xiaohuanxiong` | [商汤小浣熊](https://xiaohuanxiong.com/) | 商汤科技 AI 办公智能体桌面客户端（Raccoon Work），支持本地文件处理、浏览器操作与飞书/钉钉等应用连接；官方安装包解包成绿色版，用户数据目录通过 junction 持久化，已禁用自动更新 |
 | `xunlei17` | [迅雷](https://pc.xunlei.com/) | 迅雷 17 官方客户端，支持 BT、磁力、种子、HTTP 下载与云盘；离线包解包安装，免安装免管理员，任务库通过 junction 持久化 |
 
 ## 自动更新
