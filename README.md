@@ -34,6 +34,7 @@ scoop search --bucket dyw-bucket
 | 清单 | 软件 | 说明 |
 | --- | --- | --- |
 | `agent2api` | [Agent2API](https://github.com/aimod-cc/Agent2API) | 本地 AI 路由网关与 Agent 客户端接管，复用各客户端登录态，统一 OpenAI / Anthropic 接口，支持多账号选路、签到与报表 |
+| `diskgenius` | [DiskGenius](https://www.diskgenius.cn/) | 磁盘分区管理与数据恢复工具，官方绿色免安装版，配置与注册信息持久化 |
 | `filecentipede` | [File Centipede](https://github.com/filecxx/FileCentipede) | 全能下载管理器，支持 HTTP、BT、流媒体、远程下载与文件服务 |
 | `iptv-api` | [IPTV-API](https://github.com/Guovin/iptv-api) | IPTV 直播源自动更新工具，完成采集、校验、测速筛选并生成 M3U / TXT / API 订阅，支持自定义频道、EPG 与定时更新 |
 | `pikpak` | [PikPak](https://mypikpak.com/) | PikPak 网盘客户端，基于官方 nightly 免安装版本，数据目录持久化 |
@@ -42,6 +43,8 @@ scoop search --bucket dyw-bucket
 | `remote-desktop-manager` | [Remote Desktop Manager](https://devolutions.net/remote-desktop-manager/) | 远程连接管理器，支持 RDP、SSH、VNC、RD Gateway、凭据管理与团队共享 |
 | `sakura-frpc` | [SakuraFrp](https://www.natfrp.com/tunnel/download) | SakuraFrp NAT 隧道服务的定制 frpc 客户端 |
 | `teleagent` | [TeleAgent](https://www.teleai.com.cn/product/super-agent) | 中电信 AI Agent 桌面客户端，本地处理 Excel、PPT、文档与信息搜集任务，支持技能扩展、长期记忆与定时任务 |
+| `trae` | [Trae（国际版）](https://www.trae.ai/) | 字节跳动 AI 原生 IDE 国际版（trae.ai），Inno 安装包解包安装，用户数据与扩展目录通过 junction 持久化 |
+| `trae-cn` | [Trae CN（国内版）](https://www.trae.cn/) | 字节跳动 AI 原生 IDE 国内版（trae.cn），与国际版账号、模型、数据目录独立，用户数据与扩展目录通过 junction 持久化 |
 | `xunlei17` | [迅雷](https://pc.xunlei.com/) | 迅雷 17 官方客户端，支持 BT、磁力、种子、HTTP 下载与云盘；离线包解包安装，免安装免管理员，任务库通过 junction 持久化 |
 
 ## 自动更新
