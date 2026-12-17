@@ -1,9 +1,9 @@
 {
-  "version": "3.6.24",
+  "version": "3.6.38",
   "description": "Trae 国际版（trae.ai）——字节跳动 AI 原生 IDE，Agent 与 IDE 双窗口，支持代码补全、多模型协作与云端任务",
   "homepage": "https://www.trae.ai/",
   "license": "Proprietary",
-  "url": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.106769/win32/TRAE-Setup-x64.exe",
+  "url": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.119966/win32/TRAE-Setup-x64.exe",
   "innosetup": true,
   "extract_dir": "{code_GetDestDir}",
   "pre_install": [
