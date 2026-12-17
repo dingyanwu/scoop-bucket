@@ -39,6 +39,8 @@ scoop search --bucket dyw-bucket
 | `filecentipede` | [File Centipede](https://github.com/filecxx/FileCentipede) | 全能下载管理器，支持 HTTP、BT、流媒体、远程下载与文件服务 |
 | `iptv-api` | [IPTV-API](https://github.com/Guovin/iptv-api) | IPTV 直播源自动更新工具，完成采集、校验、测速筛选并生成 M3U / TXT / API 订阅，支持自定义频道、EPG 与定时更新 |
 | `pikpak` | [PikPak](https://mypikpak.com/) | PikPak 网盘客户端，基于官方 nightly 免安装版本，数据目录持久化 |
+| `qoder` | [Qoder（国际版）](https://qoder.com/) | 阿里巴巴 Qoder 桌面端（qoder.com），以编程智能体为核心的 Agent 工作台，编程/通用双模式，可操作本地文件、终端与浏览器；安装包解包成绿色版（补齐官方引导器），CLI 配置目录 junction 持久化，已禁用自动更新 |
+| `qoder-cn` | [Qoder CN（国内版）](https://qoder.com.cn/) | 阿里巴巴 Qoder 中国站桌面端（qoder.com.cn / qoder.cn），与国际版账号、模型、数据目录独立；安装包解包成绿色版（补齐官方引导器），CLI 配置目录 junction 持久化，已禁用自动更新 |
 | `quarkclouddrive` | [夸克网盘](https://pan.quark.cn/) | 夸克网盘客户端，支持文件备份、极速传输、在线预览与 AI 播放器 |
 | `qq` | [腾讯QQ](https://im.qq.com/) | QQ Windows 版（QQNT 架构），软件管家包 7z 解包安装，免安装免管理员，账号数据与聊天记录通过 junction 持久化 |
 | `remote-desktop-manager` | [Remote Desktop Manager](https://devolutions.net/remote-desktop-manager/) | 远程连接管理器，支持 RDP、SSH、VNC、RD Gateway、凭据管理与团队共享 |
