@@ -35,6 +35,7 @@ scoop search --bucket dyw-bucket
 | --- | --- | --- |
 | `agent2api` | [Agent2API](https://github.com/aimod-cc/Agent2API) | 本地 AI 路由网关与 Agent 客户端接管，复用各客户端登录态，统一 OpenAI / Anthropic 接口，支持多账号选路、签到与报表 |
 | `diskgenius` | [DiskGenius](https://www.diskgenius.cn/) | 磁盘分区管理与数据恢复工具，官方绿色免安装版，配置与注册信息持久化 |
+| `doubao-work` | [豆包工作](https://www.doubao.com/work) | 字节跳动独立办公 Agent 客户端（非通用豆包桌面版），操作电脑与浏览器、AI 编辑文档/PPT、接入飞书；官方离线完整包解包成绿色版，用户数据目录通过 junction 持久化 |
 | `filecentipede` | [File Centipede](https://github.com/filecxx/FileCentipede) | 全能下载管理器，支持 HTTP、BT、流媒体、远程下载与文件服务 |
 | `iptv-api` | [IPTV-API](https://github.com/Guovin/iptv-api) | IPTV 直播源自动更新工具，完成采集、校验、测速筛选并生成 M3U / TXT / API 订阅，支持自定义频道、EPG 与定时更新 |
 | `pikpak` | [PikPak](https://mypikpak.com/) | PikPak 网盘客户端，基于官方 nightly 免安装版本，数据目录持久化 |

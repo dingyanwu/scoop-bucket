@@ -7,6 +7,8 @@
 
     软件列表   = bucket 目录下每个 *.json 的文件名（增删软件 = 增删文件）
     版本来源   = ① checkver.url + checkver.regex：抓该页面、用正则取版本号（非 GitHub 软件）
+                   若另有 checkver.replace，则用它在正则匹配串上套用 .NET 替换模板
+                   （模板里写 ${组名}），把捕获内容重排成期望格式，例构建号 2041009 -> 2.41.9
                    若另有 checkver.url_regex，则用其命名组直接算下载地址：默认取 (?<url>...)，
                    也可配 checkver.url_template（模板里写 ${组名}）拼稳定直链；
                    checkver.method / body 可指定 POST（部分接口只收 POST）
@@ -112,6 +114,7 @@ function Get-ManifestInfo {
             Method     = "$($j.checkver.method)"
             Body       = "$($j.checkver.body)"
             Redirect   = ($j.checkver.redirect -eq $true)
+            Replace    = "$($j.checkver.replace)"
         }
     }
 
@@ -135,6 +138,7 @@ function Get-ManifestInfo {
         Method     = 'GET'
         Body       = ''
         Redirect   = $false
+        Replace    = ''
     }
 }
 
@@ -283,7 +287,7 @@ function Get-VersionCurlArgs {
 }
 
 function Get-LatestFromUrl {
-    param([string] $Uri, [string] $Regex, [string] $Method = 'GET', [string] $Body = '')
+    param([string] $Uri, [string] $Regex, [string] $Method = 'GET', [string] $Body = '', [string] $Replace = '')
 
     # 自定义版本源：抓页面文本，取正则里 (?<version>...) 或第 1 个捕获组
     $validator = {
@@ -303,6 +307,8 @@ function Get-LatestFromUrl {
 
     $group = $m.Groups['version']
     $v = if ($group -and $group.Success) { $group.Value } else { $m.Groups[1].Value }
+    # checkver.replace：把捕获组重排成想要的版本格式（例 构建号 2041009 -> 2.41.9）
+    if ($Replace) { $v = ([regex]$Regex).Replace($m.Value, $Replace) }
     if (!$v) { throw "正则没有捕获到版本号（需要 version 命名组或第 1 个捕获组）: $Regex" }
     return $v
 }
@@ -346,7 +352,7 @@ function Get-LatestDownloadUrl {
 }
 
 function Get-LatestFromRedirect {
-    param([string] $Uri, [string] $Regex)
+    param([string] $Uri, [string] $Regex, [string] $Replace = '')
 
     # 重定向入口（例如官网 /api/download/redirect/win-x64 跳到最新安装包）：
     # 先发 HEAD 拿 Location 逐跳跟随；HEAD 不奏效时 GET 只取前 4 KB，
@@ -411,6 +417,7 @@ function Get-LatestFromRedirect {
         if (!$m.Success) { continue }
         $group = $m.Groups['version']
         $v = if ($group -and $group.Success) { $group.Value } else { $m.Groups[1].Value }
+        if ($Replace) { $v = ([regex]$Regex).Replace($m.Value, $Replace) }
         if ($v) { return $v }
     }
     throw "重定向最终地址里没有匹配到版本号: $current"
@@ -548,9 +555,9 @@ foreach ($name in $targets) {
     } else {
         try {
             if ($info.Redirect) {
-                $latest = Get-LatestFromRedirect -Uri $info.VersionUrl -Regex $info.Regex
+                $latest = Get-LatestFromRedirect -Uri $info.VersionUrl -Regex $info.Regex -Replace $info.Replace
             } else {
-                $latest = Get-LatestFromUrl -Uri $info.VersionUrl -Regex $info.Regex -Method $info.Method -Body $info.Body
+                $latest = Get-LatestFromUrl -Uri $info.VersionUrl -Regex $info.Regex -Method $info.Method -Body $info.Body -Replace $info.Replace
             }
         } catch {
             Write-Warning "$name : 查询版本页失败 - $($_.Exception.Message)"
