@@ -1,9 +1,9 @@
 {
-    "version": "3.7.3",
+    "version": "3.7.4",
     "description": "Agent2API 桌面端 —— 本地 AI 路由网关 + Agent 客户端接管，复用各家客户端登录态，统一 OpenAI / Anthropic 接口，多账号选路、签到与报表管理",
     "homepage": "https://github.com/aimod-cc/Agent2API",
     "license": "AGPL-3.0-only",
-    "url": "https://github.com/Agent2Builder/agent2api-releases/releases/download/v3.7.3/Agent2API_3.7.3_x64-setup.exe",
+    "url": "https://github.com/Agent2Builder/agent2api-releases/releases/download/v3.7.4/Agent2API_3.7.4_x64-setup.exe",
     "pre_install": [
         "7z x -y \"-o$dir\\_x\" (Get-ChildItem \"$dir\" -Filter '*setup.exe' | Select-Object -First 1).FullName | Out-Null",
         "Move-Item \"$dir\\_x\\agent2api.exe\" \"$dir\\agent2api.exe\" -Force",
