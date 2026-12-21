@@ -1,9 +1,9 @@
 {
-  "version": "9.9.38.55173",
+  "version": "9.9.38.55723",
   "description": "腾讯 QQ Windows 版（QQNT 架构），即时通讯客户端",
   "homepage": "https://im.qq.com/",
   "license": "Proprietary",
-  "url": "https://webcdn.m.qq.com/spcmgr/download/QQ9.9.38.55173_guanjia_x64.exe",
+  "url": "https://webcdn.m.qq.com/spcmgr/download/QQ9.9.38.55723_guanjia_x64.exe",
   "pre_install": [
     "if (Get-Process -Name 'QQ' -ErrorAction SilentlyContinue) { throw '检测到 QQ 正在运行，请先完全退出（含托盘图标）后重试' }"
   ],
