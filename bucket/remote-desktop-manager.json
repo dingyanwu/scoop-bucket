@@ -1,14 +1,14 @@
 {
-    "version": "2027.1.7.0",
+    "version": "2027.1.8.0",
     "description": "Remote Desktop Manager - 远程连接管理器（RDP/SSH/VNC/RD Gateway/凭据与团队共享）",
     "homepage": "https://devolutions.net/remote-desktop-manager/",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.win-x64.2027.1.7.0.7z"
+            "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.win-x64.2027.1.8.0.7z"
         },
         "arm64": {
-            "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.win-arm64.2027.1.7.0.7z"
+            "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.win-arm64.2027.1.8.0.7z"
         }
     },
     "shortcuts": [
