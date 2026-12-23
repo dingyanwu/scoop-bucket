@@ -1,6 +1,6 @@
 {
   "version": "7.7.0.839",
-  "description": "夸克网盘 Windows 客户端（文件备份、极速传输、在线预览、AI 播放器）",
+  "description": "夸克网盘客户端；绿色版，数据持久化",
   "homepage": "https://pan.quark.cn/",
   "license": "Proprietary",
   "url": "https://umcdn.quark.cn/download/37211/quarkclouddrivepc/pckk@product_guanwang/QuarkCloudDrivePC_V7.7.0.839_pc_pf30001_(zh-cn)_release_(Build3354607-1000-x64).exe",
@@ -24,12 +24,8 @@
     ]
   },
   "notes": [
-    "用户数据已持久化：%APPDATA%\\quark-cloud-drive、%APPDATA%\\Quark、%LOCALAPPDATA%\\QuarkCloudDrive、%LOCALAPPDATA%\\CloudDriveDesktopWidget* 均建立 Junction，指向 $persist_dir\\data。双击 exe、开始菜单、开机自启都读写同一份数据，升级/重装不丢失。",
-    "7.5.x 新版主程序叫 quark_cloud_drive.exe（不是旧版 3.24.0 的 QuarkCloudDrive.exe）；安装包用 Inno code 常量命名，pre_install 会还原成真实文件名。",
-    "不要用应用内「检查更新 / 一键更新」：它会绕过 Scoop 直接调用自带 Inno 更新器，与版本管理脱钩。升级请执行 scoop update quarkclouddrive。",
-    "版本源是腾讯软件管家接口（只收 POST，给出完整版本号与 Build）；下载地址由 update.ps1 用 url_template 拼成夸克官方 CDN 稳定直链，不带临时 token。",
-    "官网 /api/client_version 的 information 渠道仍停在 3.24.0，顶层 winInstallerUrl 是几 MB 的 mini stub；这两条线都不作为 Scoop 包源。",
-    "spc 桶也有同名清单；安装时若提示选桶，选 dyw-bucket。本清单额外做了数据目录 Junction。"
+    "用户数据目录指向 persist，升级/重装不丢。",
+    "升级请执行 scoop update quarkclouddrive，不要用应用内更新。"
   ],
   "checkver": {
     "url": "https://luban.m.qq.com/api/public/software-manager/softwareProxy",

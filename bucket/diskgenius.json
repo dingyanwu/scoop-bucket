@@ -1,6 +1,6 @@
 {
   "version": "6.3.0.1909",
-  "description": "DiskGenius 磁盘分区管理与数据恢复软件（官方绿色免安装版；免费版可用，标准版/专业版需注册）",
+  "description": "DiskGenius 磁盘分区与数据恢复；绿色版，配置持久化",
   "homepage": "https://www.diskgenius.cn/",
   "license": "Proprietary",
   "architecture": {
@@ -29,10 +29,8 @@
   ],
   "persist": "Options.ini",
   "notes": [
-    "官方绿色免安装版，解压即用。程序设置与注册信息保存在程序目录的 Options.ini，已通过 persist 持久化到 $persist_dir\\Options.ini，升级/重装不丢。",
-    "DiskGenius.exe 清单要求管理员权限，启动会弹 UAC，这是磁盘分区/数据恢复工具的正常要求。",
-    "官网「下载」按钮走 downloadURL.php 动态跳转（国内 IP 会被导到蓝奏云网盘），本清单直连官方 CDN download_cn.eassos.com/DG<版本去分隔符>_x64.zip；版本号取下载页更新日志里的完整 4 段版本号（如 6.3.0.1909）。",
-    "免费版已含分区管理与基础数据恢复；部分高级恢复/迁移功能需在软件内注册标准版或专业版。"
+    "官方绿色版，配置与注册信息持久化到 persist。",
+    "启动需管理员权限，会弹 UAC。"
   ],
   "checkver": {
     "url": "https://www.diskgenius.cn/download.php",

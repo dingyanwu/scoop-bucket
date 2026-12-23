@@ -1,6 +1,6 @@
 {
   "version": "2.16.1.5956",
-  "description": "PikPak 网盘 Windows 客户端（官方 nightly 免安装版，数据目录持久化）",
+  "description": "PikPak 网盘客户端；免安装，数据持久化",
   "homepage": "https://mypikpak.com/",
   "license": "Proprietary",
   "url": "https://static.mypikpak.com/desktop/official_PikPak.exe#/dl.7z",
@@ -44,8 +44,6 @@
     "regex": "\"newVersionName\":\"(?<version>[\\d.]+)\""
   },
   "notes": [
-    "spc 桶的同名清单写死了解包 app-32.7z，但官方 nightly 安装包现在只有 app-64.7z，导致 pre_install 报「系统找不到指定的文件」。本清单优先解包 app-64.7z，找不到再回退 app-32.7z。",
-    "版本从官方 config 接口 client_version 取（POST，versionName=0.0.0.0），下载地址始终是固定直链 official_PikPak.exe；update.ps1 检测到接口版本变化只改 version、url 不动，Scoop 据此触发重装。接口版本号与实际 exe 版本资源可能不同步（接口报 2.16.1.5956，exe 实际 2.17.1.5985），仅作为更新触发信号。",
-    "数据目录 %APPDATA%\\PikPak 已 junction 到 $persist_dir（persist\\pikpak 根目录），升级/重装不丢；卸载只移除 junction，不删数据，只有 scoop uninstall -p 才清空。"
+    "数据目录 %APPDATA%\\PikPak 指向 persist，升级/重装不丢。"
   ]
 }

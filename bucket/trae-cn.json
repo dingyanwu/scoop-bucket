@@ -1,6 +1,6 @@
 {
   "version": "3.4.42",
-  "description": "Trae 国内版（trae.cn）——字节跳动 AI 原生 IDE，Agent 与 IDE 双窗口，集成豆包、DeepSeek 等模型，支持代码补全与云端任务",
+  "description": "Trae 国内版 AI IDE；解包免安装，数据持久化，禁止更新",
   "homepage": "https://www.trae.cn/",
   "license": "Proprietary",
   "url": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.122315/win32/TRAE_CN-Setup-x64.exe",
@@ -32,12 +32,8 @@
     ]
   },
   "notes": [
-    "安装包为官方 Inno Setup 安装器，Scoop 只解包主程序目录，免安装免管理员；bin\\trae-cn.cmd 提供 trae-cn 命令行入口。",
-    "数据目录已持久化：%APPDATA%\\Trae CN（设置、登录态、缓存）与 %USERPROFILE%\\.trae-cn（扩展、内置插件、Agent 与会话数据）均为 Junction，指向 $persist_dir\\data；首次安装会自动迁移已有数据，升级/重装不丢。",
-    "国内版与国际版（trae）是两条独立产品线，账号、模型与数据目录均不互通，可并存安装。",
-    "已屏蔽自动更新：快捷方式带 --disable-updates 参数，且 post_install 会把持久化 settings.json 里的 \"update.mode\" 设为 \"manual\"（保留其它设置；若改回 default/start 会恢复自动更新，自动更新会装到 %LOCALAPPDATA%\\Programs\\Trae CN 而非 Scoop 目录）。升级请用 scoop update trae-cn，不要点应用内检查更新。",
-    "版本号取官方接口 data.manifest.win32.versions 里的产品版本（如 3.4.36），下载地址由同一接口的 region=cn x64 条目给出（包内为国内版 TRAE_CN-Setup-x64.exe）。",
-    "若本机已装有官方独立安装的 Trae CN，请先完全退出再安装；两者默认共用同一份用户数据目录，安装后由 Scoop 接管的版本会通过 Junction 使用 $persist_dir 中的数据。"
+    "解包免安装；%APPDATA%\\Trae CN 与 %USERPROFILE%\\.trae-cn 指向 persist，升级/重装不丢。",
+    "已屏蔽自动更新，升级请执行 scoop update trae-cn。"
   ],
   "checkver": {
     "url": "https://api.trae.com.cn/icube/api/v1/native/version/trae/cn/latest",

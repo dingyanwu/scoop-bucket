@@ -1,6 +1,6 @@
 {
   "version": "9.9.38.55723",
-  "description": "腾讯 QQ Windows 版（QQNT 架构），即时通讯客户端",
+  "description": "腾讯 QQ（QQNT）；解包免安装，数据持久化",
   "homepage": "https://im.qq.com/",
   "license": "Proprietary",
   "url": "https://webcdn.m.qq.com/spcmgr/download/QQ9.9.38.55723_guanjia_x64.exe",
@@ -24,9 +24,8 @@
     ]
   },
   "notes": [
-    "安装包为腾讯软件管家分发版，7z 解包安装，免安装免管理员；%APPDATA%\\Tencent\\QQ 与 文档\\Tencent Files 均通过 Junction 指向 $persist_dir\\data，升级/重装不丢失。",
-    "版本源是腾讯软件管家接口（soft_id=35094，只收 POST）；官网 im.qq.com 的 QQNTV2 直链带签名校验，无法直链下载，故不用官网源。",
-    "不要用 QQ 内置「检查更新」：会绕过 Scoop 与版本管理脱钩。升级请执行 scoop update qq。"
+    "解包免安装；账号数据与聊天记录通过 junction 指向 persist，升级/重装不丢。",
+    "升级请执行 scoop update qq，不要用应用内「检查更新」。"
   ],
   "checkver": {
     "url": "https://luban.m.qq.com/api/public/software-manager/softwareProxy",

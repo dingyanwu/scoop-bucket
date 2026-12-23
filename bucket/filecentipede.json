@@ -1,6 +1,6 @@
 {
     "version": "2.9",
-    "description": "File Centipede - 全能下载管理器（HTTP/BT/流媒体/远程下载/文件服务器）",
+  "description": "File Centipede 全能下载管理器；绿色版，数据持久化",
     "homepage": "https://github.com/filecxx/FileCentipede",
     "license": "Unlicense",
     "architecture": {
@@ -50,10 +50,8 @@
         }
     },
     "notes": [
-        "包名是 filecentipede，不是 filecxx。",
-        "spc 桶的同名清单卡在 2.82：其 checkver 正则写死了 v 前缀，而官方 Release tag 已改为 2.9（无 v），故在 dyw-bucket 单独维护一份。",
-        "配置与数据库已通过 persist 保留，升级/重装不丢失。",
-        "Scoop 更新不会重新注册系统服务；若升级后软件无响应，手动运行一次安装目录里的 fileu.exe 重新注册即可。",
-        "Linux 版免费，Windows 版需激活；试用提醒间隔 1 小时，最小化/托盘时不弹窗。"
+      "配置与数据库持久化到 persist，升级/重装不丢。",
+      "升级后若软件无响应，运行安装目录里的 fileu.exe 重新注册系统服务。",
+      "Windows 版需激活，未激活有试用限制。"
     ]
 }

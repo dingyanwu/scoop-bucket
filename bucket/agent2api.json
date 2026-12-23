@@ -1,6 +1,6 @@
 {
     "version": "3.7.4",
-    "description": "Agent2API 桌面端 —— 本地 AI 路由网关 + Agent 客户端接管，复用各家客户端登录态，统一 OpenAI / Anthropic 接口，多账号选路、签到与报表管理",
+  "description": "Agent2API 桌面端；本地 AI 路由网关，数据持久化",
     "homepage": "https://github.com/aimod-cc/Agent2API",
     "license": "AGPL-3.0-only",
     "url": "https://github.com/Agent2Builder/agent2api-releases/releases/download/v3.7.4/Agent2API_3.7.4_x64-setup.exe",
@@ -25,11 +25,8 @@
         "script": "$link = (Get-Item -LiteralPath '~').FullName + '\\.agent2api'; $cur = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue; if ($cur -and ($cur.Attributes -band [IO.FileAttributes]::ReparsePoint) -and ((@($cur.Target) -join '') -eq (Join-Path $persist_dir 'data'))) { $cur.Delete() }"
     },
     "notes": [
-        "配置目录 %USERPROFILE%\\.agent2api 已建立目录链接，指向 $persist_dir\\data：直接双击 exe、开机自启或任意方式启动都读写同一份数据，升级、重装不丢失。",
-        "卸载时自动移除该链接（数据保留在 persist 目录），重装会重新接上。",
-        "请勿使用应用内「检查更新 / 一键更新」：它会下载安装包提权重装到 C:\\Program Files，与 Scoop 管理的副本脱钩。升级请执行 scoop update agent2api。",
-        "本清单跟随 GitHub 最新 Release，正式版与 beta 版都会自动跟进。",
-        "网关默认监听 http://127.0.0.1:3065，首次进入会引导注册管理员账号。"
+      "配置目录 %USERPROFILE%\\.agent2api 指向 persist，升级/重装不丢。",
+      "升级请执行 scoop update agent2api，不要用应用内更新。"
     ],
     "checkver": {
         "url": "https://github.com/Agent2Builder/agent2api-releases/releases.atom",
