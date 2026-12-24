@@ -1,14 +1,14 @@
 {
-    "version": "2027.1.8.0",
+    "version": "2027.1.9.0",
   "description": "Remote Desktop Manager 远程连接管理器；免安装",
     "homepage": "https://devolutions.net/remote-desktop-manager/",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.win-x64.2027.1.8.0.7z"
+            "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.win-x64.2027.1.9.0.7z"
         },
         "arm64": {
-            "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.win-arm64.2027.1.8.0.7z"
+            "url": "https://cdn.devolutions.net/download/Devolutions.RemoteDesktopManager.win-arm64.2027.1.9.0.7z"
         }
     },
     "shortcuts": [
