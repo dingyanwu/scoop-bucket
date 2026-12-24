@@ -17,6 +17,13 @@
             "Remote Desktop Manager"
         ]
     ],
+    "persist": [
+        "RemoteDesktopManager.cfg",
+        "RemoteDesktopManager.ext",
+        "RemoteDesktopManager.enc",
+        "RemoteDesktopManagerLayout.lyt.actipro.v2.xml"
+    ],
+    "pre_install": "@('RemoteDesktopManager.cfg','RemoteDesktopManager.ext','RemoteDesktopManager.enc','RemoteDesktopManagerLayout.lyt.actipro.v2.xml') | ForEach-Object { if (!(Test-Path \"$persist_dir\\$_\")) { New-Item -ItemType File -Path \"$dir\\$_\" -Force | Out-Null } }",
     "checkver": {
         "url": "https://devolutions.net/remote-desktop-manager/download/",
         "regex": "getChannelVersion\\('rdm', 'latest'\\)\">(?<version>[\\d.]+)<"
@@ -32,7 +39,7 @@
         }
     },
     "notes": [
-      "官方 7z 免安装包；用户数据在 %LOCALAPPDATA%\\Devolutions\\RemoteDesktopManager，与 MSI 版共用，二者不要并存。",
+      "官方 7z 免安装包；配置（RemoteDesktopManager.cfg 等）在应用目录，已持久化到 persist；连接数据在 %LOCALAPPDATA%\\Devolutions\\RemoteDesktopManager，与 MSI 版共用，二者不要并存。",
       "升级请执行 scoop update remote-desktop-manager，不要用应用内更新。"
     ]
 }
