@@ -1,11 +1,11 @@
 {
-    "version": "2.9",
+    "version": "2.91",
   "description": "File Centipede 全能下载管理器；绿色版，数据持久化",
     "homepage": "https://github.com/filecxx/FileCentipede",
     "license": "Unlicense",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/filecxx/FileCentipede/releases/download/2.9/filecxx_2.9_win_x64.zip"
+            "url": "https://github.com/filecxx/FileCentipede/releases/download/2.91/filecxx_2.91_win_x64.zip"
         }
     },
     "bin": [

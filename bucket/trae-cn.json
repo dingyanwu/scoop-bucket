@@ -1,9 +1,9 @@
 {
-  "version": "3.4.42",
+  "version": "3.4.44",
   "description": "Trae 国内版 AI IDE；解包免安装，数据持久化，禁止更新",
   "homepage": "https://www.trae.cn/",
   "license": "Proprietary",
-  "url": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.122315/win32/TRAE_CN-Setup-x64.exe",
+  "url": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.124243/win32/TRAE_CN-Setup-x64.exe",
   "innosetup": true,
   "extract_dir": "{code_GetDestDir}",
   "pre_install": [
