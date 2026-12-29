@@ -1,0 +1,53 @@
+{
+  "version": "8.8.1",
+  "description": "抖音电脑版；官方安装包解包成绿色版，数据持久化，禁止更新",
+  "homepage": "https://www.douyin.com/downloadpage/pc",
+  "license": "Proprietary",
+  "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/douyin-pc-client/7044145585217083655/releases/593955887/8.8.1/win32-ia32/douyin-v8.8.1-win32-ia32-douyin.exe",
+  "hash": "cb4aa09c257f1a883a887d7ba568603f863633fb013953271eec9b91f2c258f2",
+  "pre_install": [
+    "if (Get-Process -Name 'douyin','douyin_guard','douyin_tray','douyin_widget','douyin_doctor','app_shell_updater' -ErrorAction SilentlyContinue) { throw '检测到抖音正在运行，请先完全退出（含托盘图标）后重试' }",
+    "$pkg = Get-ChildItem -LiteralPath $dir -File | Sort-Object Length -Descending | Select-Object -First 1; if (!$pkg -or $pkg.Length -lt 100MB) { throw '未找到有效官方安装包（下载可能被拒绝或为在线装器 stub）。请先 scoop cache rm douyin 清缓存后重试；若仍失败，scoop config aria2-enabled false 换普通下载。目录: ' + $dir }",
+    "7z x -y \"-o$dir\\_nsis\" $pkg.FullName 'app.7z' 2>&1 | Out-Null; $inner = Join-Path $dir '_nsis\\app.7z'; if (!(Test-Path -LiteralPath $inner)) { throw '安装包布局已变：未找到内嵌 app.7z' }",
+    "7z x -y \"-o$dir\\$version\" $inner 2>&1 | Out-Null; Remove-Item -LiteralPath (Join-Path $dir '_nsis'),$pkg.FullName -Recurse -Force -ErrorAction SilentlyContinue",
+    "$backup = Join-Path $dir \"$version\\douyin.backup\"; if (!(Test-Path -LiteralPath $backup)) { throw '解包失败：未找到 douyin.backup，安装包布局可能已变' }",
+    "Copy-Item -LiteralPath $backup -Destination (Join-Path $dir 'douyin.exe') -Force",
+    "$cfg = '{\"app_name\":\"douyin\",\"cur_path\":\"' + $version + '\",\"installer_path\":\"\",\"mid_path\":\"\",\"need_update\":false,\"new_mid_path\":\"\",\"new_path\":\"\"}' + \"`n\"; [IO.File]::WriteAllText((Join-Path $dir 'launcher_config.json'), $cfg, (New-Object System.Text.UTF8Encoding $false))",
+    "$yml = Join-Path $dir \"$version\\resources\\app-update.yml\"; if (Test-Path -LiteralPath $yml) { Rename-Item -LiteralPath $yml -NewName 'app-update.yml.disabled' -Force }",
+    "$sc = Join-Path $dir \"$version\\shell_config.json\"; if (Test-Path -LiteralPath $sc) { $s = Get-Content -Raw -Encoding UTF8 $sc | ConvertFrom-Json; foreach ($k in @('updateConfigKey','updateConfigKeyOversea','binUpdateConfigKey','binUpdateConfigKeyOversea')) { if ($s.PSObject.Properties.Name -contains $k) { $s.$k = '' } }; [IO.File]::WriteAllText($sc, ($s | ConvertTo-Json -Depth 10), (New-Object System.Text.UTF8Encoding $false)) }",
+    "foreach ($u in @('app_shell_updater.exe','installer_downloader.exe')) { $p = Join-Path $dir \"$version\\$u\"; if (Test-Path -LiteralPath $p) { Rename-Item -LiteralPath $p -NewName ($u + '.disabled') -Force } }"
+  ],
+  "bin": [
+    [
+      "douyin.exe",
+      "douyin"
+    ]
+  ],
+  "shortcuts": [
+    [
+      "douyin.exe",
+      "抖音"
+    ]
+  ],
+  "post_install": [
+    "$link = Join-Path $env:APPDATA 'douyin'; $target = Join-Path $persist_dir 'data\\appdata-douyin'; if (!(Test-Path -LiteralPath $target)) { New-Item -ItemType Directory -Path $target -Force | Out-Null }; $cur = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue; if ($cur) { if ($cur.LinkType) { if ((@($cur.Target) -join '') -ne $target) { $cur.Delete() } } else { if (!(Get-ChildItem -LiteralPath $target -Force | Select-Object -First 1)) { Copy-Item -Path ($link + '\\*') -Destination $target -Recurse -Force -ErrorAction SilentlyContinue }; Remove-Item -LiteralPath $link -Recurse -Force } }; if (!(Test-Path -LiteralPath $link)) { New-Item -ItemType Junction -Path $link -Target $target -ErrorAction Stop | Out-Null }"
+  ],
+  "pre_uninstall": [
+    "if (Get-Process -Name 'douyin','douyin_guard','douyin_tray','douyin_widget' -ErrorAction SilentlyContinue) { throw '检测到抖音正在运行，请先完全退出（含托盘图标）后再升级/卸载' }"
+  ],
+  "uninstaller": {
+    "script": [
+      "$link = Join-Path $env:APPDATA 'douyin'; $target = Join-Path $persist_dir 'data\\appdata-douyin'; $cur = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue; if ($cur -and $cur.LinkType -and ((@($cur.Target) -join '') -eq $target)) { $cur.Delete() }"
+    ]
+  },
+  "notes": [
+    "官方 NSIS 安装包解包成绿色版；主程序由 douyin.backup 还原，launcher_config.json 指向同目录下的版本子目录。",
+    "用户数据 %APPDATA%\\douyin 指向 persist，升级/重装不丢。",
+    "已切断全部自动更新路径：launcher_config.json 的 need_update=false、app-update.yml 改名、shell_config.json 更新键清空、app_shell_updater.exe / installer_downloader.exe 改名禁用；升级请执行 scoop update douyin。"
+  ],
+  "checkver": {
+    "url": "https://www.douyin.com/downloadpage/pc",
+    "regex": "/releases/(?<build>\\d+)/(?<version>[\\d.]+)/win32-ia32/douyin-v[\\d.]+-win32-ia32-douyin\\.exe",
+    "url_regex": "(?<url>https://lf-douyin-pc-web\\.douyinstatic\\.com/obj/douyin-pc-web/douyin-pc-client/\\d+/releases/\\d+/[\\d.]+/win32-ia32/douyin-v[\\d.]+-win32-ia32-douyin\\.exe)"
+  }
+}
