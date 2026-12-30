@@ -1,9 +1,9 @@
 {
-  "version": "7.7.0.839",
+  "version": "7.7.7.842",
   "description": "夸克网盘客户端；绿色版，数据持久化",
   "homepage": "https://pan.quark.cn/",
   "license": "Proprietary",
-  "url": "https://umcdn.quark.cn/download/37211/quarkclouddrivepc/pckk@product_guanwang/QuarkCloudDrivePC_V7.7.0.839_pc_pf30001_(zh-cn)_release_(Build3354607-1000-x64).exe",
+  "url": "https://umcdn.quark.cn/download/37211/quarkclouddrivepc/pckk@product_guanwang/QuarkCloudDrivePC_V7.7.7.842_pc_pf30001_(zh-cn)_release_(Build3381290-1000-x64).exe",
   "innosetup": true,
   "pre_install": [
     "if (Get-Process -Name 'quark_cloud_drive' -ErrorAction SilentlyContinue) { throw '检测到夸克网盘正在运行，请先完全退出（含托盘图标）后重试' }",
