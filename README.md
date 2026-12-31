@@ -39,6 +39,7 @@ scoop search --bucket dyw-bucket
 | `douyin` | [抖音](https://www.douyin.com/downloadpage/pc) | 抖音电脑版；官方 NSIS 安装包解包成绿色版（还原 `douyin.backup` 主程序与版本目录配置），用户数据 `%APPDATA%\douyin` 通过 junction 持久化，已禁用自动更新 |
 | `filecentipede` | [File Centipede](https://github.com/filecxx/FileCentipede) | 全能下载管理器，支持 HTTP、BT、流媒体、远程下载与文件服务 |
 | `freebuff` | [Freebuff](https://freebuff.com/) | 免费 AI 全能桌面客户端（编程智能体、Chat 与 Buffy 助手）；官方 NSIS 安装包解包成绿色版，用户数据目录通过 junction 持久化，已禁用自动更新 |
+| `freecode` | [freecode](https://freecode.sh/) | 免费 AI 编程智能体桌面端（freecode.sh）；官方 NSIS 安装包解包成绿色版，用户数据目录通过 `FREECODE_HOME` 持久化，已禁用自动更新 |
 | `iptv-api` | [IPTV-API](https://github.com/Guovin/iptv-api) | IPTV 直播源自动更新工具，完成采集、校验、测速筛选并生成 M3U / TXT / API 订阅，支持自定义频道、EPG 与定时更新 |
 | `pikpak` | [PikPak](https://mypikpak.com/) | PikPak 网盘客户端，基于官方 nightly 免安装版本，数据目录持久化 |
 | `qoder` | [Qoder（国际版）](https://qoder.com/) | 阿里巴巴 Qoder 桌面端（qoder.com），以编程智能体为核心的 Agent 工作台，编程/通用双模式，可操作本地文件、终端与浏览器；安装包解包成绿色版（补齐官方引导器），CLI 配置目录 junction 持久化，已禁用自动更新 |
