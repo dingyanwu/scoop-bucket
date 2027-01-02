@@ -1,9 +1,9 @@
 {
-  "version": "0.1.0-rc.2049",
+  "version": "0.1.0-rc.2053",
   "description": "freecode 桌面端（免费 AI 编程智能体）；官方安装包解包成绿色版，数据持久化，禁止更新",
   "homepage": "https://freecode.sh/",
   "license": "Proprietary",
-  "url": "https://releases.freecode.sh/native/desktop/releases/v0.1.0-rc.2049/freecode-desktop-0.1.0-rc.2049-windows-x64.exe",
+  "url": "https://releases.freecode.sh/native/desktop/releases/v0.1.0-rc.2053/freecode-desktop-0.1.0-rc.2053-windows-x64.exe",
   "pre_install": [
     "if (Get-Process -Name 'freecode' -ErrorAction SilentlyContinue) { throw '检测到 freecode 正在运行，请先完全退出（含系统托盘图标）后重试' }",
     "$pkg = Get-ChildItem -LiteralPath $dir -File | Sort-Object Length -Descending | Select-Object -First 1; if (!$pkg -or $pkg.Length -lt 100MB) { throw \"未找到有效安装包（下载可能被服务端拒绝或为 0 字节）。请先执行 scoop cache rm freecode 清掉坏缓存后重试；若仍失败，执行 scoop config aria2-enabled false 换普通下载再装。目录: $dir\" }",
